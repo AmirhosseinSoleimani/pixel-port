@@ -1,11 +1,6 @@
-﻿using PixelPort.Domain.Products;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using PixelPort.Domain.Products;
 
-namespace PixelPort.Domain.User;
+namespace PixelPort.Domain.Carts;
 
 public sealed class CartItem
 {

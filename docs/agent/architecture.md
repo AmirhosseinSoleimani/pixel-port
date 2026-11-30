@@ -70,17 +70,18 @@ The DbContext contains one DbSet for each persisted Domain entity:
 
 Total: 18 persisted entity types and 18 DbSet properties.
 
-## Domain mapping details
+## Domain namespace and mapping conventions
 
-The Domain namespaces are not completely uniform. Use the actual namespace declared by each entity; do not infer it from its folder name.
+Use the namespace declared by the entity, and keep it aligned with its Domain folder and business area. Do not introduce singular/plural namespace variants for entities in the same aggregate.
 
-- Most user entities are in `PixelPort.Domain.Users`.
-- `Cart` is in `PixelPort.Domain.Carts`.
-- `CartItem` is currently in `PixelPort.Domain.User` (singular). Use a clear alias when importing it beside the `User` entity or namespace.
+- User entities are in `PixelPort.Domain.Users`.
+- Cart entities (`Cart` and `CartItem`) are in `PixelPort.Domain.Carts`.
 - Most catalog entities are in `PixelPort.Domain.Products`.
 - `Category`, `ProductCategory`, and `ProductImage` are currently in `PixelPort.Domain`.
 - Orders are in `PixelPort.Domain.Orders`.
 - Payments are in `PixelPort.Domain.Payments`.
+
+Import Cart entities with the ordinary directive `using PixelPort.Domain.Carts;`. Do not create a `CartItemEntity` alias: `CartItem` belongs to the same namespace as `Cart`. Likewise, use the normal `PixelPort.Domain.Users` import for `User` unless a real type-name collision is introduced.
 
 Additional mapping considerations:
 
