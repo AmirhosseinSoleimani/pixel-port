@@ -5,14 +5,12 @@ using PixelPort.Domain.Orders;
 using PixelPort.Domain.Payments;
 using PixelPort.Domain.Products;
 using PixelPort.Domain.Users;
-using CartItemEntity = PixelPort.Domain.User.CartItem;
-using UserEntity = PixelPort.Domain.Users.User;
 
 namespace PixelPort.Infrastructure.Persistence;
 
 public sealed class StoreDb(DbContextOptions<StoreDb> options) : DbContext(options)
 {
-    public DbSet<UserEntity> Users => Set<UserEntity>();
+    public DbSet<User> Users => Set<User>();
     public DbSet<UserSession> UserSessions => Set<UserSession>();
     public DbSet<OtpSession> OtpSessions => Set<OtpSession>();
     public DbSet<Role> Roles => Set<Role>();
@@ -28,7 +26,7 @@ public sealed class StoreDb(DbContextOptions<StoreDb> options) : DbContext(optio
     public DbSet<ProductTag> ProductTags => Set<ProductTag>();
 
     public DbSet<Cart> Carts => Set<Cart>();
-    public DbSet<CartItemEntity> CartItems => Set<CartItemEntity>();
+    public DbSet<CartItem> CartItems => Set<CartItem>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
     public DbSet<Payment> Payments => Set<Payment>();

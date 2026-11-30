@@ -1,12 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using CartItemEntity = PixelPort.Domain.User.CartItem;
+using PixelPort.Domain.Carts;
 
 namespace PixelPort.Infrastructure.Persistence.Configurations.Carts;
 
-public sealed class CartItemConfiguration : IEntityTypeConfiguration<CartItemEntity>
+public sealed class CartItemConfiguration : IEntityTypeConfiguration<CartItem>
 {
-    public void Configure(EntityTypeBuilder<CartItemEntity> builder)
+    public void Configure(EntityTypeBuilder<CartItem> builder)
     {
         builder.ToTable("CartItems", table =>
             table.HasCheckConstraint("CK_CartItems_Quantity", "\"Quantity\" > 0"));
