@@ -14,10 +14,12 @@ public sealed class InitialDomainSchema : Migration
                 "Id" uuid PRIMARY KEY,
                 "FirstName" varchar(100),
                 "LastName" varchar(100),
+                "ActiveSession" uuid,
                 "PhoneNumber" varchar(20) NOT NULL,
                 "Email" varchar(254),
                 "BirthDate" date,
                 "Gender" varchar(30),
+                "SessionId" uuid,
                 "CreatedAt" timestamptz NOT NULL,
                 "UpdatedAt" timestamptz NOT NULL
             );
@@ -49,8 +51,7 @@ public sealed class InitialDomainSchema : Migration
                 "UserId" uuid NOT NULL REFERENCES "Users" ("Id") ON DELETE CASCADE,
                 "CreatedAt" timestamptz NOT NULL,
                 "ExpiresAt" timestamptz NOT NULL,
-                "RevokeAt" timestamptz,
-                CONSTRAINT "CK_UserSessions_Expiry" CHECK ("ExpiresAt" > "CreatedAt")
+                "RevokeAt" timestamptz
             );
             CREATE INDEX "IX_UserSessions_UserId_ExpiresAt" ON "UserSessions" ("UserId", "ExpiresAt");
             CREATE INDEX "IX_UserSessions_UserId_RevokeAt" ON "UserSessions" ("UserId", "RevokeAt");
@@ -89,7 +90,8 @@ public sealed class InitialDomainSchema : Migration
                 "ProductId" uuid NOT NULL REFERENCES "Products" ("Id") ON DELETE CASCADE,
                 "Url" varchar(2048) NOT NULL,
                 "Type" integer NOT NULL,
-                "SortOrder" integer NOT NULL
+                "SortOrder" integer NOT NULL,
+                CONSTRAINT "CK_ProductImages_Type" CHECK ("Type" IN (1, 2))
             );
             CREATE INDEX "IX_ProductImages_ProductId_Type_SortOrder" ON "ProductImages" ("ProductId", "Type", "SortOrder");
 
@@ -197,7 +199,8 @@ public sealed class InitialDomainSchema : Migration
                 "GatewayReferenceId" varchar(100),
                 "CreatedAt" timestamptz NOT NULL,
                 "PaidAt" timestamptz NOT NULL,
-                CONSTRAINT "CK_Payments_Amount" CHECK ("Amount" >= 0)
+                CONSTRAINT "CK_Payments_Amount" CHECK ("Amount" >= 0),
+                CONSTRAINT "CK_Payments_Status" CHECK ("Status" IN (1, 2, 3, 4))
             );
             CREATE INDEX "IX_Payments_OrderId" ON "Payments" ("OrderId");
             CREATE INDEX "IX_Payments_Status_CreatedAt" ON "Payments" ("Status", "CreatedAt");

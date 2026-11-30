@@ -6,7 +6,7 @@ using PixelPort.Domain.Orders;
 using PixelPort.Domain.Payments;
 using PixelPort.Domain.Products;
 using PixelPort.Domain.Users;
-using CartItem = PixelPort.Domain.User.CartItem;
+using CartItemEntity = PixelPort.Domain.User.CartItem;
 using UserEntity = PixelPort.Domain.Users.User;
 
 namespace PixelPort.Infrastructure.Persistence.Configurations;
@@ -27,9 +27,9 @@ public sealed class CartConfiguration : IEntityTypeConfiguration<Cart>
     }
 }
 
-public sealed class CartItemConfiguration : IEntityTypeConfiguration<CartItem>
+public sealed class CartItemConfiguration : IEntityTypeConfiguration<CartItemEntity>
 {
-    public void Configure(EntityTypeBuilder<CartItem> builder)
+    public void Configure(EntityTypeBuilder<CartItemEntity> builder)
     {
         builder.ToTable("CartItems", table =>
             table.HasCheckConstraint("CK_CartItems_Quantity", "\"Quantity\" > 0"));
@@ -59,17 +59,26 @@ public sealed class OrderConfiguration : IEntityTypeConfiguration<Order>
 
         builder.HasKey(x => x.Id);
         builder.Property(x => x.OrderNumber).HasMaxLength(50).IsRequired();
+        builder.Property(x => x.Status).HasConversion<int>();
         builder.Ignore(x => x.TotlaAmount);
 
-        builder.HasOne<UserEntity>("User")
+        builder.HasOne(x => x.User)
             .WithMany(x => x.Orders)
             .HasForeignKey(x => x.UserId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasMany<OrderItem>("Items")
+        builder.HasMany(x => x.Items)
             .WithOne(x => x.Order)
             .HasForeignKey(x => x.OrderId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasMany(x => x.Payments)
+            .WithOne(x => x.Order)
+            .HasForeignKey(x => x.OrderId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Navigation(x => x.User).UsePropertyAccessMode(PropertyAccessMode.Field);
+        builder.Navigation(x => x.Items).UsePropertyAccessMode(PropertyAccessMode.Field);
 
         builder.HasIndex(x => x.OrderNumber).IsUnique();
         builder.HasIndex(x => new { x.UserId, x.Status, x.CreatedAt });
@@ -112,10 +121,14 @@ public sealed class PaymentConfiguration : IEntityTypeConfiguration<Payment>
     public void Configure(EntityTypeBuilder<Payment> builder)
     {
         builder.ToTable("Payments", table =>
-            table.HasCheckConstraint("CK_Payments_Amount", "\"Amount\" >= 0"));
+        {
+            table.HasCheckConstraint("CK_Payments_Amount", "\"Amount\" >= 0");
+            table.HasCheckConstraint("CK_Payments_Status", "\"Status\" IN (1, 2, 3, 4)");
+        });
 
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Amount).HasPrecision(18, 2);
+        builder.Property(x => x.Status).HasConversion<int>();
         builder.Property(x => x.Gateway).HasMaxLength(50);
         builder.Property(x => x.GatewayRequestId).HasMaxLength(100);
         builder.Property(x => x.GatewayReferenceId).HasMaxLength(100);
