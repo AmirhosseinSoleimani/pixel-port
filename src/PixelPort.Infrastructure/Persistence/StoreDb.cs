@@ -5,7 +5,7 @@ using PixelPort.Domain.Orders;
 using PixelPort.Domain.Payments;
 using PixelPort.Domain.Products;
 using PixelPort.Domain.Users;
-using CartItem = PixelPort.Domain.User.CartItem;
+using CartItemEntity = PixelPort.Domain.User.CartItem;
 using UserEntity = PixelPort.Domain.Users.User;
 
 namespace PixelPort.Infrastructure.Persistence;
@@ -28,7 +28,7 @@ public sealed class StoreDb(DbContextOptions<StoreDb> options) : DbContext(optio
     public DbSet<ProductTag> ProductTags => Set<ProductTag>();
 
     public DbSet<Cart> Carts => Set<Cart>();
-    public DbSet<CartItem> CartItems => Set<CartItem>();
+    public DbSet<CartItemEntity> CartItems => Set<CartItemEntity>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
     public DbSet<Payment> Payments => Set<Payment>();

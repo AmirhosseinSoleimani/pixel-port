@@ -25,9 +25,7 @@ public sealed class UserSessionConfiguration : IEntityTypeConfiguration<UserSess
 {
     public void Configure(EntityTypeBuilder<UserSession> builder)
     {
-        builder.ToTable("UserSessions", table =>
-            table.HasCheckConstraint("CK_UserSessions_Expiry", "\"ExpiresAt\" > \"CreatedAt\""));
-
+        builder.ToTable("UserSessions");
         builder.HasKey(x => x.Id);
 
         builder.HasOne(x => x.User)
