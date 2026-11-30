@@ -1,0 +1,16 @@
+PASS EF Core 8.0.8
+PASS EF Relational 8.0.8
+PASS No duplicate Relational reference
+PASS EF namespace in AdminService.cs
+PASS EF namespace in AuthService.cs
+PASS EF namespace in CatalogService.cs
+PASS EF namespace in CommerceService.cs
+PASS Rating decimal Avg
+PASS Rating filter not client-side
+PASS Nullable offer guard
+PASS Deployment script unchanged
+PASS Server deploy script unchanged
+PASS Swagger unchanged
+PASS No new environment
+PASS Migration unchanged
+NOTE: No dotnet SDK available in tool environment. Please run dotnet build on Windows.

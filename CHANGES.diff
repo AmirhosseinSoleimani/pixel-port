@@ -1,0 +1,33 @@
+--- a/src/PixelPort.Application/PixelPort.Application.csproj
++++ b/src/PixelPort.Application/PixelPort.Application.csproj
+@@ -2,5 +2,6 @@
+   <ItemGroup>
+     <ProjectReference Include="../PixelPort.Domain/PixelPort.Domain.csproj" />
+     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.8" />
++    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.8" />
+   </ItemGroup>
+ </Project>
+
+--- a/src/PixelPort.Application/CatalogService.cs
++++ b/src/PixelPort.Application/CatalogService.cs
+@@ -64,7 +64,7 @@
+                 (!q.MinPrice.HasValue || o.BasePrice * (100 - o.DiscountPercent) / 100 >= q.MinPrice.Value) &&
+                 (!q.MaxPrice.HasValue || o.BasePrice * (100 - o.DiscountPercent) / 100 <= q.MaxPrice.Value)));
+         }
+-        if (q.MinRating.HasValue) p = p.Where(x => x.Reviews.Any() && x.Reviews.Average(r => r.Rating) >= q.MinRating.Value);
++        if (q.MinRating.HasValue) p = p.Where(x => x.Reviews.Any() && x.Reviews.Average(r => (decimal)r.Rating) >= q.MinRating.Value);
+         return p;
+     }
+ 
+
+--- a/src/PixelPort.Application/CommerceService.cs
++++ b/src/PixelPort.Application/CommerceService.cs
+@@ -32,7 +32,7 @@
+         var current = await db.CartItems.FirstOrDefaultAsync(x => x.UserId == user.Id && x.ProductOfferId == offer!.Id, ct);
+         var newQty = (current?.Quantity ?? 0) + request.Quantity;
+         AppValidation.Must(newQty <= 10 && newQty <= offer!.StockQuantity, "Requested quantity exceeds available stock.", 409);
+-        if (current is null) db.CartItems.Add(new CartItem { UserId = user.Id, ProductOfferId = offer.Id, Quantity = request.Quantity });
++        if (current is null) db.CartItems.Add(new CartItem { UserId = user.Id, ProductOfferId = offer!.Id, Quantity = request.Quantity });
+         else current.Quantity = newQty;
+         await db.SaveChangesAsync(ct);
+         return await CartAsync(user, ct);

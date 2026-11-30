@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+.env
+**/wwwroot/uploads/*
+!**/wwwroot/uploads/.gitkeep
+*.user
+*.suo
+.DS_Store

@@ -1,0 +1,23 @@
+exactly_one_appsettings: PASS
+one_production_profile: PASS
+one_deploy_environment: PASS
+swagger_always_on: PASS
+https_redirect_disabled: PASS
+default_otp_disabled: PASS
+otp_endpoints_guard: PASS
+postgres_npgsql: PASS
+automatic_ef_migrations: PASS
+initial_migration_exists: PASS
+windows_build_selfcontained: PASS
+scp_upload: PASS
+nginx_8083: PASS
+kestrel_loopback_5010: PASS
+no_docker_calls: PASS
+keeps_uploaded_files: PASS
+source_upload_static_exists: PASS
+no_build_artifacts: PASS
+bash_syntax: PASS
+javascript_syntax: PASS
+valid_json: PASS
+csproj_refs_valid: PASS
+Note: .NET SDK and server access unavailable; .NET build/migration/live deploy not executed.

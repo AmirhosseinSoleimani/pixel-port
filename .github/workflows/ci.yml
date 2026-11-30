@@ -1,0 +1,46 @@
+name: Build and test PixelPort
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: pixelport_ci
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: pixelport_ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d pixelport_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      PIXELPORT_TEST_DATABASE: Host=127.0.0.1;Port=5432;Database=pixelport_ci;Username=postgres;Password=pixelport_ci_only
+      DOTNET_NOLOGO: true
+    steps:
+      - name: Get source
+        uses: actions/checkout@v4
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore dependencies
+        run: dotnet restore PixelPort.sln
+      - name: Compile solution
+        run: dotnet build PixelPort.sln --no-restore --configuration Release
+      - name: Run unit tests
+        run: dotnet test PixelPort.sln --no-build --configuration Release --filter 'Category!=Integration'
+      - name: Run PostgreSQL integration tests
+        run: dotnet test PixelPort.sln --no-build --configuration Release --filter 'Category=Integration'
+      - name: Check frontend syntax
+        run: |
+          node --check src/PixelPort.Api/wwwroot/assets/app.js
+          node --check scripts/smoke-test.mjs
