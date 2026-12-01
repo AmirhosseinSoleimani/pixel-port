@@ -108,3 +108,8 @@ Additional mapping considerations:
 - Review generated migration operations and SQL before committing.
 - Do not delete seed logic or existing migration history unless explicitly required and documented.
 - Report whether migration generation and database application were actually executed.
+
+
+## Application layer
+
+Application code is grouped by business context. See `docs/agent/application.md` for the detailed folder structure, use-case ownership, contracts, persistence abstraction, and rules for keeping Application aligned with Domain. Application references Domain; Infrastructure implements the Application persistence abstraction; API composes the services.
