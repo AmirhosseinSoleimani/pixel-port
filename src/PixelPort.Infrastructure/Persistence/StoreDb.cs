@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using PixelPort.Application.Abstractions.Persistence;
 using PixelPort.Domain;
 using PixelPort.Domain.Carts;
 using PixelPort.Domain.Orders;
@@ -8,7 +9,7 @@ using PixelPort.Domain.Users;
 
 namespace PixelPort.Infrastructure.Persistence;
 
-public sealed class StoreDb(DbContextOptions<StoreDb> options) : DbContext(options)
+public sealed class StoreDb(DbContextOptions<StoreDb> options) : DbContext(options), IStoreDb
 {
     public DbSet<User> Users => Set<User>();
     public DbSet<UserSession> UserSessions => Set<UserSession>();
