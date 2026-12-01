@@ -46,4 +46,5 @@ If `develop` does not exist, stop and ask before creating it from `master`; do n
 ## Area-specific guidance
 
 - Solution and layer boundaries: `docs/agent/architecture.md`
+- Application contexts, contracts, and use-case boundaries: `docs/agent/application.md
 - Git, PR, branch, and documentation workflow: this file
