@@ -1,10 +1,5 @@
-﻿using PixelPort.Domain.Carts;
+using PixelPort.Domain.Carts;
 using PixelPort.Domain.Orders;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PixelPort.Domain.Users;
 
@@ -13,7 +8,6 @@ public sealed class User
     public Guid Id { get; set; } = Guid.NewGuid();
     public string? FirstName { get; set; }
     public string? LastName { get; set; }
-    public Guid? ActiveSession { get; set; }
     public required string PhoneNumber { get; set; }
     public string? Email { get; set; }
     public DateOnly? BirthDate { get; set; }

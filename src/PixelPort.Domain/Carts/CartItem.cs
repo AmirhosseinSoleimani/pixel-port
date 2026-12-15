@@ -11,4 +11,5 @@ public sealed class CartItem
     public ProductVariant ProductVariant { get; set; } = null!;
     public int Quantity { get; set; } = 1;
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
 }
