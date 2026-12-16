@@ -13,7 +13,11 @@ public sealed record OrderLineDto(
     decimal UnitBasePrice,
     decimal UnitDiscountAmount,
     decimal UnitPrice,
-    decimal TotalPrice);
+    decimal TotalPrice)
+{
+    public decimal LineTotal => TotalPrice;
+    public decimal DiscountPercent => UnitBasePrice == 0 ? 0 : decimal.Round(UnitDiscountAmount * 100m / UnitBasePrice, 2);
+}
 
 public sealed record OrderDto(
     Guid Id,
@@ -22,4 +26,5 @@ public sealed record OrderDto(
     decimal TotalAmount,
     DateTimeOffset CreatedAt,
     DateTimeOffset UpdatedAt,
-    IReadOnlyList<OrderLineDto> Items);
+    IReadOnlyList<OrderLineDto> Items,
+    DateTimeOffset? PaidAt = null);

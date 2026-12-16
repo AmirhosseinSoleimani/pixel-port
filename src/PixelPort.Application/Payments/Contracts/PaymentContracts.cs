@@ -13,6 +13,10 @@ public sealed record PaymentDto(
     string? Gateway,
     string? GatewayReferenceId,
     DateTimeOffset CreatedAt,
-    DateTimeOffset PaidAt);
+    DateTimeOffset PaidAt)
+{
+    public DateTimeOffset CompletedAt => PaidAt;
+    public string Provider => Gateway ?? "Demo";
+}
 
 public sealed record PaymentResultDto(OrderDto Order, PaymentDto Payment);

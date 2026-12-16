@@ -23,17 +23,15 @@ public sealed record ProductVariantDto(
     Platform Platform,
     CapacityType Capacity,
     decimal BasePrice,
-    decimal DiscountAmount,
-    decimal FinalPrice,
     decimal DiscountPercent,
+    decimal FinalPrice,
     int StockQuantity,
-    bool IsActive);
+    bool IsActive)
+{
+    public decimal DiscountAmount => BasePrice - FinalPrice;
+}
 
-public sealed record ProductImageDto(
-    Guid Id,
-    string Url,
-    ProductImageType Type,
-    int SortOrder);
+public sealed record ProductImageDto(Guid Id, string Url, ProductImageType Type, int SortOrder);
 
 public sealed record ProductCardDto(
     Guid Id,
@@ -50,7 +48,11 @@ public sealed record ProductCardDto(
     bool IsPublished,
     string? ShortDescription,
     decimal? AverageRating,
-    int ReviewCount);
+    int ReviewCount)
+{
+    public string Slug => Code;
+    public decimal? StartingBasePrice => StartingPrice;
+}
 
 public sealed record ProductDetailDto(
     ProductCardDto Card,
@@ -61,7 +63,10 @@ public sealed record ProductDetailDto(
     IReadOnlyList<CategoryDto> Categories,
     IReadOnlyList<TagDto> Tags);
 
-public sealed record CategoryDto(Guid Id, string Name, string Code);
+public sealed record CategoryDto(Guid Id, string Name, string Code)
+{
+    public string Slug => Code;
+}
 
 public sealed record TagDto(Guid Id, string Title, string Code, bool IsHomeSection, int SortOrder);
 
@@ -83,11 +88,12 @@ public sealed record HomeDto(
 
 public sealed record ProductUpsertRequest(
     string Title,
-    string Code,
-    string? ContentJson,
-    int ContentSchemaVersion,
+    string Slug,
+    string? ShortDescription,
+    string? ContentHtml,
     DateOnly? ReleaseDate,
     bool IsPublished,
+    bool IsFeatured,
     IReadOnlyCollection<Guid>? CategoryIds,
     IReadOnlyCollection<Guid>? TagIds,
     string? CoverImageUrl);
@@ -96,5 +102,7 @@ public sealed record ProductVariantUpsertRequest(
     Platform Platform,
     CapacityType Capacity,
     decimal BasePrice,
-    decimal DiscountAmount,
-    int StockQuantity);
+    decimal DiscountPercent,
+    int StockQuantity,
+    bool IsActive = true,
+    string? DemoAccessInformation = null);

@@ -12,4 +12,7 @@ public sealed record AdminDashboardDto(
     int TotalSoldItems,
     int LowStockVariants,
     IReadOnlyList<ProductCardDto> BestSellingProducts,
-    IReadOnlyList<OrderDto> RecentOrders);
+    IReadOnlyList<OrderDto> RecentOrders)
+{
+    public int LowStockOffers => LowStockVariants;
+}

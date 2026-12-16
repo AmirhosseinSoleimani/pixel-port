@@ -19,8 +19,11 @@ public sealed record CartLineDto(
     decimal DiscountAmount,
     decimal UnitPrice,
     decimal LineTotal,
-    int AvailableStock);
+    int AvailableStock)
+{
+    public Guid ProductOfferId => ProductVariantId;
+    public string Title => ProductTitle;
+    public decimal UnitFinalPrice => UnitPrice;
+}
 
-public sealed record CartDto(
-    IReadOnlyList<CartLineDto> Items,
-    decimal TotalAmount);
+public sealed record CartDto(IReadOnlyList<CartLineDto> Items, decimal TotalAmount);
