@@ -4,8 +4,11 @@ using PixelPort.Application.Common.Errors;
 using PixelPort.Application.Common.Models;
 using PixelPort.Application.Common.Validation;
 using PixelPort.Application.Users.Contracts;
+using PixelPort.Application.Administration.Contracts;
+using PixelPort.Application.Products.Contracts;
 using PixelPort.Domain;
 using PixelPort.Domain.Users;
+using PixelPort.Domain.Products;
 
 namespace PixelPort.Application.Administration.Services;
 
@@ -48,6 +51,47 @@ public sealed class AdministrationService(IStoreDb db)
         var category = await db.Categories.SingleOrDefaultAsync(x => x.Id == id, ct);
         AppValidation.Must(category is not null, "Category not found.", 404);
         db.Categories.Remove(category!);
+        await db.SaveChangesAsync(ct);
+    }
+
+    public async Task<List<TagDto>> TagsAsync(CancellationToken ct) =>
+        await db.Tags.AsNoTracking().OrderBy(x => x.SortOrder).ThenBy(x => x.Title)
+            .Select(x => new TagDto(x.Id, x.Title, x.Code, x.IsHomeSection, x.SortOrder)).ToListAsync(ct);
+
+    public async Task<TagDto> SaveTagAsync(Guid? id, TagUpsertRequest request, CancellationToken ct)
+    {
+        var title = request.Title.Trim();
+        var code = request.Code.Trim().ToLowerInvariant();
+        AppValidation.Must(title.Length is >= 2 and <= 100 && code.Length is >= 2 and <= 100,
+            "Invalid tag title or code.");
+        AppValidation.Must(!await db.Tags.AnyAsync(x => x.Code == code && (!id.HasValue || x.Id != id), ct),
+            "Tag code already exists.", 409);
+
+        Tag tag;
+        if (id.HasValue)
+            tag = await db.Tags.SingleOrDefaultAsync(x => x.Id == id, ct)
+                ?? throw new AppException(404, "Tag not found.");
+        else
+        {
+            tag = new Tag { Title = title, Code = code };
+            db.Tags.Add(tag);
+        }
+
+        tag.Title = title;
+        tag.Code = code;
+        tag.IsHomeSection = request.IsHomeSection;
+        tag.SortOrder = request.SortOrder;
+        tag.IsActive = true;
+        await db.SaveChangesAsync(ct);
+        return new(tag.Id, tag.Title, tag.Code, tag.IsHomeSection, tag.SortOrder);
+    }
+
+    public async Task DeleteTagAsync(Guid id, CancellationToken ct)
+    {
+        var tag = await db.Tags.SingleOrDefaultAsync(x => x.Id == id, ct);
+        AppValidation.Must(tag is not null, "Tag not found.", 404);
+        tag!.IsActive = false;
+        tag.IsHomeSection = false;
         await db.SaveChangesAsync(ct);
     }
 
