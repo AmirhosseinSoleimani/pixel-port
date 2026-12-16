@@ -138,9 +138,7 @@ public sealed class ProductManagementService(IStoreDb db, CatalogService catalog
         variant.Capacity = request.Capacity;
         variant.BasePrice = request.BasePrice;
         variant.DiscountAmount = request.DiscountAmount;
-        variant.StockQuantity = variant.Id == Guid.Empty
-            ? 0
-            : await db.DigitalLicenses.CountAsync(x => x.ProductVariantId == variant.Id && x.OrderItemId == null, ct);
+        variant.StockQuantity = request.StockQuantity;
 
         await db.SaveChangesAsync(ct);
         return new(
