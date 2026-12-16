@@ -24,8 +24,10 @@ public sealed record ProductVariantDto(
     CapacityType Capacity,
     decimal BasePrice,
     decimal DiscountAmount,
-    decimal Price,
-    int StockQuantity);
+    decimal FinalPrice,
+    decimal DiscountPercent,
+    int StockQuantity,
+    bool IsActive);
 
 public sealed record ProductImageDto(
     Guid Id,
@@ -43,21 +45,25 @@ public sealed record ProductCardDto(
     decimal? StartingPrice,
     decimal? StartingFinalPrice,
     decimal? StartingDiscountAmount,
+    decimal DiscountPercent,
     bool IsInStock,
-    bool IsPublished);
+    bool IsPublished,
+    string? ShortDescription,
+    decimal? AverageRating,
+    int ReviewCount);
 
 public sealed record ProductDetailDto(
-    ProductCardDto Product,
-    string ContentJson,
+    ProductCardDto Card,
+    string ContentHtml,
     int ContentSchemaVersion,
-    IReadOnlyList<ProductImageDto> Images,
-    IReadOnlyList<ProductVariantDto> Variants,
+    IReadOnlyList<string> GalleryImages,
+    IReadOnlyList<ProductVariantDto> Offers,
     IReadOnlyList<CategoryDto> Categories,
     IReadOnlyList<TagDto> Tags);
 
 public sealed record CategoryDto(Guid Id, string Name, string Code);
 
-public sealed record TagDto(Guid Id, string Title, string Code);
+public sealed record TagDto(Guid Id, string Title, string Code, bool IsHomeSection, int SortOrder);
 
 public sealed record FilterOptionsDto(
     IReadOnlyList<CategoryDto> Categories,
@@ -69,9 +75,11 @@ public sealed record FilterOptionsDto(
 public sealed record HomeDto(
     IReadOnlyList<ProductCardDto> NewReleases,
     IReadOnlyList<ProductCardDto> RecentlyAdded,
-    IReadOnlyList<ProductCardDto> Discounted,
+    IReadOnlyList<ProductCardDto> DiscountedGames,
     IReadOnlyList<ProductCardDto> BiggestDiscounts,
-    IReadOnlyList<ProductCardDto> BestSellers);
+    IReadOnlyList<ProductCardDto> Popular,
+    IReadOnlyList<ProductCardDto> MostViewed,
+    IReadOnlyList<ProductCardDto> FeaturedGames);
 
 public sealed record ProductUpsertRequest(
     string Title,
@@ -81,7 +89,8 @@ public sealed record ProductUpsertRequest(
     DateOnly? ReleaseDate,
     bool IsPublished,
     IReadOnlyCollection<Guid>? CategoryIds,
-    IReadOnlyCollection<Guid>? TagIds);
+    IReadOnlyCollection<Guid>? TagIds,
+    string? CoverImageUrl);
 
 public sealed record ProductVariantUpsertRequest(
     Platform Platform,
